@@ -1,0 +1,23 @@
+using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        Console.WriteLine("Inicio");
+
+        Task tarea = Task.Run(() =>
+        {
+            for (int i = 1; i <= 5; i++)
+            {
+                Console.WriteLine($"Tarea ejecutándose: {i}");
+                Task.Delay(1000).Wait();
+            }
+        });
+
+        await tarea;
+
+        Console.WriteLine("Fin");
+    }
+}

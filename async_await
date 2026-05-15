@@ -1,0 +1,23 @@
+using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task Main()
+    {
+        Console.WriteLine("Inicio del programa");
+
+        await OperacionLarga();
+
+        Console.WriteLine("Fin del programa");
+    }
+
+    static async Task OperacionLarga()
+    {
+        Console.WriteLine("Iniciando operación larga...");
+
+        await Task.Delay(3000);
+
+        Console.WriteLine("Operación completada");
+    }
+}

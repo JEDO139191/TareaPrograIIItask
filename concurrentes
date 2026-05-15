@@ -1,0 +1,25 @@
+using System;
+using System.Collections.Concurrent;
+using System.Threading.Tasks;
+
+class Program
+{
+    static void Main()
+    {
+        ConcurrentDictionary<int, string> datos =
+            new ConcurrentDictionary<int, string>();
+
+        Parallel.For(1, 6, i =>
+        {
+            datos.TryAdd(i, "Usuario " + i);
+            Console.WriteLine("Dato agregado: Usuario " + i);
+        });
+
+        Console.WriteLine("\nContenido del diccionario:");
+
+        foreach (var item in datos)
+        {
+            Console.WriteLine(item.Key + " - " + item.Value);
+        }
+    }
+}

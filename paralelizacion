@@ -1,0 +1,19 @@
+using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Inicio del procesamiento paralelo");
+
+        Parallel.For(1, 6, i =>
+        {
+            Console.WriteLine("Procesando tarea: " + i);
+            Task.Delay(1000).Wait();
+            Console.WriteLine("Tarea completada: " + i);
+        });
+
+        Console.WriteLine("Fin del procesamiento paralelo");
+    }
+}

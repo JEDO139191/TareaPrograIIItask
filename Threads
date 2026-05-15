@@ -1,0 +1,31 @@
+using System;
+using System.Threading;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Inicio del programa");
+
+        Thread hiloSecundario = new Thread(TareaSecundaria);
+
+        hiloSecundario.Start();
+
+        for (int i = 1; i <= 5; i++)
+        {
+            Console.WriteLine("Hilo principal ejecutando paso: " + i);
+            Thread.Sleep(1000);
+        }
+
+        Console.WriteLine("Fin del programa");
+    }
+
+    static void TareaSecundaria()
+    {
+        for (int i = 1; i <= 5; i++)
+        {
+            Console.WriteLine("Hilo secundario ejecutando paso: " + i);
+            Thread.Sleep(1000);
+        }
+    }
+}
